@@ -6,6 +6,7 @@ venv/
 .DS_Store
 data/*
 !data/cache.json
+!data/names.json
 !data/seasons/
 data/seasons/*
 !data/seasons/.gitkeep
