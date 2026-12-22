@@ -3,12 +3,20 @@
 import unittest
 
 from news import MAX_NEWS_ITEMS, append_news, maybe_roll_rookie_news, news_headlines
-from news_templates import template_count
+from news_templates import TEMPLATES, template_count
 
 
 class NewsTests(unittest.TestCase):
     def test_template_count_at_least_100(self):
         self.assertGreaterEqual(template_count(), 100)
+
+    def test_no_crime_jokes_about_real_players(self):
+        """Rosters use real names, so headlines must not invent legal trouble."""
+        banned = ("arrest", "detain", "police", "charged with", "cited for", "investigat", "egged", "egging")
+        for category, templates in TEMPLATES.items():
+            for template in templates:
+                for word in banned:
+                    self.assertNotIn(word, template.lower(), f"{category}: {template}")
 
     def test_append_news_adds_headline(self):
         season = {"news_feed": []}
